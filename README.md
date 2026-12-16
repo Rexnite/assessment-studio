@@ -4,7 +4,7 @@ A local Streamlit app that turns teaching materials into multiple-choice assessm
 
 ## Pilot results
 
-A fresh browser run read all 24 pages of the NCERT chapter and generated four questions that passed the built-in checks. A prior end-to-end run verified teacher approval, exports, and scoring. The regression suite covers question structure, scoring, benchmark isolation, 192 Electricity template combinations, and answer keys for the exam-tuned questions.
+A fresh browser run read all 24 pages of the NCERT chapter and generated four questions that passed the built-in checks. A prior end-to-end run verified teacher approval, exports, and scoring. The regression suite covers question structure, scoring, benchmark isolation, 216 Electricity template combinations, and answer keys for the exam-tuned questions.
 
 The Electricity pilot uses source-matched templates with computed answer keys. General-text generation uses Ollama. Both items from a separate evaporation lesson were rejected by the verification workflow. Difficulty alignment against Khan Academy remains pending.
 
@@ -32,7 +32,7 @@ Upload the chapter, extract its concept map, pick concepts, levels, formats, and
 
 ## Workflow
 
-The NCERT Electricity pilot maps eight source-matched topics and uses coded item recipes for supported questions. Recipes construct new scenarios, compute numeric answers with integer or rational arithmetic, and assign a provisional target level. General texts go through batched objective extraction. Retrieval prioritizes the cited phrase and section before ranking by lexical overlap. The model writer uses the retrieved passages. Structural checks reject malformed stems, placeholder options, missing figures, invalid keys and references outside the retrieved source. A separate solver sees the options without the proposed key, and a separate explanation review follows. Difficulty disagreements are recorded independently of correctness.
+The NCERT Electricity pilot maps nine source-matched topics and uses coded item recipes for supported questions. Recipes construct new scenarios, compute numeric answers with integer or rational arithmetic, and assign a provisional target level. General texts go through batched objective extraction. Retrieval prioritizes the cited phrase and section before ranking by lexical overlap. The model writer uses the retrieved passages. Structural checks reject malformed stems, placeholder options, missing figures, invalid keys and references outside the retrieved source. A separate solver sees the options without the proposed key, and a separate explanation review follows. Difficulty disagreements are recorded independently of correctness.
 
 | File | Responsibility |
 | --- | --- |
@@ -65,6 +65,23 @@ For the comparison, I generated items from the published pre-tuning version (`0d
 | Q33(a) | Rearrange the resistivity relationship and infer the SI unit | Partial | Match |
 
 **Result.** Full matches on the selected reasoning increased from **0/4 to 3/4**. The wire-cutting gap remains visible. The comparison is small, uses one set from each year, and still needs independent teacher ratings and more held-out papers. It measures template tuning. Model weights were unchanged. [Before-and-after generated samples](examples/cbse-comparison.md)
+
+### Wire-cutting follow-up and additional papers
+
+The NCERT mapper now finds a ninth topic, **Cutting and reconnecting a wire**. The new template applies resistance proportional to length for a uniform wire, then divides the resistance of one piece by the number of equal pieces in parallel. It generates both answer formats and cites the matching NCERT exercise on PDF page 23.
+
+I revisited 2025 set 31/1/1 Q25(a) as a regression case after using it to guide the fix. Both formats now cover the two required steps. In one original generated example, a 24 Ω wire becomes three 8 Ω pieces with an equivalent parallel resistance of 8/3 Ω. The original 3/4 result above records the earlier round. With the wire-cutting fix, all four original reasoning anchors are now covered on recheck.
+
+I also sampled four additional subparts across three official sets. These comparisons were project-side reviews of generated answers and required reasoning. [CBSE question papers](https://www.cbse.gov.in/cbsenew/question-paper.html) · [CBSE marking schemes](https://www.cbse.gov.in/cbsenew/marking-scheme.html)
+
+| Additional reference | Result |
+| --- | --- |
+| 2025 set 31/3/1 Q13 | Gap. The generator can apply given changes in wire dimensions. This item requires students to infer the area change from constant volume during stretching. |
+| 2026 set 31/4/2 Q39(A)(ii) | Partial. The generator uses equivalent resistance and source current in a mixed circuit. The paper adds nested groups. |
+| 2026 set 31/4/2 Q39(B)(i) | Match on the meaning of one watt and the power, voltage, and current relationship. |
+| 2026 set 31/4/3 Q39(B)(ii) | Partial. The generator calculates resistance after changing length and area. The paper also asks students to explain why resistivity stays constant. |
+
+All seven automated tests passed, including 216 template combinations. An NCERT integration check generated and scored ten comparison items across both formats. The reasoning ratings still need independent teacher review. [Generated comparison items and answer keys](examples/cbse-wire-cutting-review.md)
 
 ### Benchmark import and broader evaluation
 

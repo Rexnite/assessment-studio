@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 import pymupdf
 from pydantic import BaseModel, Field, ValidationError
-from electricity import build_item, matching_topics
+from electricity import TOPICS, build_item, matching_topics
 
 RUBRIC = {
     "Foundational": "Recall a fact or apply one explicitly identified rule directly.",
@@ -151,7 +151,7 @@ def map_concepts(passages, ask):
                 evidence=topic.anchor, recipe=identifier)
         for identifier, topic, page in matching_topics(passages)
     ]
-    if len(findings) == 8 and re.search(r"\bCHAPTER\s+11\s+Electricity\b", passages[0].text, re.I):
+    if len(findings) == len(TOPICS) and re.search(r"\bCHAPTER\s+11\s+Electricity\b", passages[0].text, re.I):
         return findings
     for start in range(0, len(passages), 8):
         batch = passages[start:start + 8]

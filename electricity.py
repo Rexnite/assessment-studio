@@ -23,6 +23,8 @@ TOPICS = {
                      "it is equal to the sum of the two resistances"),
     "parallel": Topic("Resistors in parallel", "Find equivalent resistance and branch current.",
                        "equivalent resistance of the parallel combination"),
+    "wire": Topic("Cutting and reconnecting a wire", "Relate wire length to resistance and calculate the resistance of reconnected pieces.",
+                  "wire of resistance R is cut into five equal parts"),
     "heat": Topic("Heating effect of current", "Apply Joule’s law to resistive heating.",
                    "directly proportional to the square of current"),
     "power": Topic("Electric power", "Find electrical power and energy use.",
@@ -103,7 +105,44 @@ def calculation(identifier, difficulty, variant):
 
 def build_item(identifier, difficulty, multiple, variant):
     rng = random.Random(f"{identifier}:{difficulty}:{multiple}:{variant}")
-    if identifier == "power" and difficulty == "Foundational":
+    if identifier == "wire":
+        pieces = 2 + variant % 4
+        original = (7 + variant % 5) * pieces
+        piece = Fraction(original, pieces)
+        parallel = piece / pieces
+        stem = (f"A uniform wire has a resistance of {original} Ω. It is cut into {pieces} equal lengths. "
+                "All pieces remain at the original temperature.")
+        explanation = (f"Resistance is proportional to length for the same material and cross-section, "
+                       f"so each equal piece has {original}/{pieces} = {render(piece)} Ω.")
+        if difficulty == "Multi-step":
+            stem += " All the pieces are then connected in parallel."
+            explanation += (f" Dividing the resistance of one piece by {pieces} gives "
+                            f"{render(parallel)} Ω for the parallel combination.")
+            if multiple:
+                stem += " Which statements are correct?"
+                choices = [(f"Each piece has a resistance of {render(piece)} Ω.", True),
+                           (f"The parallel combination has a resistance of {render(parallel)} Ω.", True),
+                           (f"Reconnecting all pieces in series would give {render(piece)} Ω.", False),
+                           (f"The parallel combination has a resistance of {original} Ω.", False)]
+                explanation += f" In series the pieces would add up to {original} Ω."
+            else:
+                stem += " What is the equivalent resistance?"
+                choices = [(f"{render(value)} Ω", value == parallel)
+                           for value in (parallel, piece, original, original * pieces)]
+        elif multiple:
+            stem += " Which statements about the pieces are correct?"
+            choices = [(f"Each piece has a resistance of {render(piece)} Ω.", True),
+                       ("The material's resistivity is unchanged.", True),
+                       (f"Each piece has a resistance of {original} Ω.", False),
+                       ("The cross-sectional area of each piece is smaller than before cutting.", False)]
+            explanation += " Cutting the wire changes its length while preserving its material and cross-section."
+        else:
+            if difficulty == "Foundational":
+                stem += " Use the proportionality between resistance and length."
+            stem += " What is the resistance of one piece?"
+            choices = [(f"{render(value)} Ω", value == piece)
+                       for value in (piece, parallel, original, original * pieces)]
+    elif identifier == "power" and difficulty == "Foundational":
         device = ("An indicator", "A lamp", "A buzzer", "A heating element")[variant % 4]
         stem = f"{device} operates at a steady input power of 1 W."
         explanation = "Electrical power is energy transferred per unit time. A watt is one joule per second, and P = VI."

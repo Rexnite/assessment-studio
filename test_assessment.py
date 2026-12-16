@@ -48,6 +48,20 @@ class AssessmentTests(unittest.TestCase):
                 question, _, _ = generate(library, concept, level, False, self.unexpected_model)
                 self.assertEqual([question.options[i] for i in question.correct], [expected])
 
+    def test_cut_wire_resistance_for_both_formats(self):
+        topic = TOPICS["wire"]
+        library = Library([Passage(23, topic.anchor)])
+        concept = Concept(name=topic.name, objective=topic.objective, pages=[23], recipe="wire")
+        # Variant 1 cuts a 24-ohm wire into three 8-ohm pieces.
+        for multiple, expected in (
+            (False, {"8/3 Ω"}),
+            (True, {"Each piece has a resistance of 8 Ω.",
+                    "The parallel combination has a resistance of 8/3 Ω."}),
+        ):
+            question, _, _ = generate(library, concept, "Multi-step", multiple, self.unexpected_model, variant=1)
+            self.assertEqual({question.options[i] for i in question.correct}, expected)
+            self.assertEqual(question.pages, [23])
+
     def test_reported_malformed_draft_is_rejected(self):
         q = Question(stem="Use Fig. 11.3.\nA) Yes\nB) No", options=["A", "B", "C", "D"],
                      correct=[-1], explanation="Unsupported.", pages=[99])

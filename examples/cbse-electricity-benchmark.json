@@ -37,12 +37,13 @@
   },
   {
     "id": "2025-31-1-1-Q25A",
-    "split": "holdout",
-    "concept": "Resistors in parallel",
+    "split": "calibration",
+    "concept": "Cutting and reconnecting a wire",
     "difficulty": "Multi-step",
     "reasoning": "Infer resistance per piece after dividing a uniform wire and then reduce the parallel combination.",
     "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q25A, question paper PDF p. 15, English marking scheme PDF p. 4",
-    "marks": 2
+    "marks": 2,
+    "usage": "Regression anchor for the wire-cutting update"
   },
   {
     "id": "2025-31-1-1-Q25B",
@@ -70,5 +71,41 @@
     "reasoning": "Rearrange the resistance formula and derive the unit of resistivity from the units of resistance, area, and length.",
     "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q33A, question paper PDF p. 19, English marking scheme PDF p. 7",
     "marks": 2
+  },
+  {
+    "id": "2025-31-3-1-Q13",
+    "split": "holdout",
+    "concept": "Resistivity",
+    "difficulty": "Multi-step",
+    "reasoning": "Use fixed volume to infer the change in area when a wire is stretched, then apply the resistance relation.",
+    "source": "CBSE Class X Science (086), 2025, set 31/3/1, Q13, question PDF p. 9, English marking scheme PDF p. 3",
+    "marks": 1
+  },
+  {
+    "id": "2026-31-4-2-Q39Aii",
+    "split": "holdout",
+    "concept": "Resistors in parallel",
+    "difficulty": "Multi-step",
+    "reasoning": "Reduce nested series and parallel groups and use the total resistance to find source current.",
+    "source": "CBSE Class X Science (086), 2026, set 31/4/2, Q39(A)(ii), question PDF p. 31, English marking scheme PDF p. 23",
+    "parent_question_marks": 5
+  },
+  {
+    "id": "2026-31-4-2-Q39Bi",
+    "split": "holdout",
+    "concept": "Electric power",
+    "difficulty": "Foundational",
+    "reasoning": "Interpret the watt and derive the relationship between power, voltage, and current.",
+    "source": "CBSE Class X Science (086), 2026, set 31/4/2, Q39(B)(i), question PDF p. 31, English marking scheme PDF p. 23",
+    "parent_question_marks": 5
+  },
+  {
+    "id": "2026-31-4-3-Q39Bii",
+    "split": "holdout",
+    "concept": "Resistivity",
+    "difficulty": "Multi-step",
+    "reasoning": "Account for equal proportional changes in length and area, together with constant material resistivity.",
+    "source": "CBSE Class X Science (086), 2026, set 31/4/3, Q39(B)(ii), question PDF p. 31, English marking scheme PDF pp. 35–36",
+    "parent_question_marks": 5
   }
 ]
