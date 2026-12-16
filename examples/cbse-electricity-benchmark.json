@@ -1,0 +1,74 @@
+[
+  {
+    "id": "2024-31-1-1-Q25A",
+    "split": "calibration",
+    "concept": "Resistors in parallel",
+    "difficulty": "Multi-step",
+    "reasoning": "Choose a mixed series and parallel arrangement and justify its equivalent resistance.",
+    "source": "CBSE Class X Science (086), 2024, set 31/1/1, Q25A, question paper PDF p. 13, English marking scheme PDF p. 4",
+    "marks": 2
+  },
+  {
+    "id": "2024-31-1-1-Q25B",
+    "split": "calibration",
+    "concept": "Electric power",
+    "difficulty": "Multi-step",
+    "reasoning": "Reduce a series circuit, find current from the supply voltage, and calculate power in a particular resistor.",
+    "source": "CBSE Class X Science (086), 2024, set 31/1/1, Q25B, question paper PDF p. 15, English marking scheme PDF p. 5",
+    "marks": 2
+  },
+  {
+    "id": "2024-31-1-1-Q36A",
+    "split": "calibration",
+    "concept": "Electric power",
+    "difficulty": "Multi-step",
+    "reasoning": "Connect power with energy per time and use the operating voltage to infer current and resistance.",
+    "source": "CBSE Class X Science (086), 2024, set 31/1/1, Q36A, question paper PDF p. 21, English marking scheme PDF pp. 10–11",
+    "marks": 5
+  },
+  {
+    "id": "2024-31-1-1-Q36B",
+    "split": "calibration",
+    "concept": "Resistivity",
+    "difficulty": "Application",
+    "reasoning": "Rearrange the resistivity equation, derive the SI unit, and distinguish material properties from wire geometry.",
+    "source": "CBSE Class X Science (086), 2024, set 31/1/1, Q36B, question paper PDF p. 21, English marking scheme PDF p. 11",
+    "marks": 5
+  },
+  {
+    "id": "2025-31-1-1-Q25A",
+    "split": "holdout",
+    "concept": "Resistors in parallel",
+    "difficulty": "Multi-step",
+    "reasoning": "Infer resistance per piece after dividing a uniform wire and then reduce the parallel combination.",
+    "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q25A, question paper PDF p. 15, English marking scheme PDF p. 4",
+    "marks": 2
+  },
+  {
+    "id": "2025-31-1-1-Q25B",
+    "split": "holdout",
+    "concept": "Electric power",
+    "difficulty": "Foundational",
+    "reasoning": "Define power as energy per time and interpret the one-watt condition.",
+    "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q25B, question paper PDF p. 15, English marking scheme PDF p. 4–5",
+    "marks": 2
+  },
+  {
+    "id": "2025-31-1-1-Q32",
+    "split": "holdout",
+    "concept": "Resistors in parallel",
+    "difficulty": "Multi-step",
+    "reasoning": "Reduce parallel groups, add series equivalents, find source current, and use it to find voltage across a group.",
+    "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q32, question paper PDF p. 17, English marking scheme PDF p. 7",
+    "marks": 3
+  },
+  {
+    "id": "2025-31-1-1-Q33A",
+    "split": "holdout",
+    "concept": "Resistivity",
+    "difficulty": "Application",
+    "reasoning": "Rearrange the resistance formula and derive the unit of resistivity from the units of resistance, area, and length.",
+    "source": "CBSE Class X Science (086), 2025, set 31/1/1, Q33A, question paper PDF p. 19, English marking scheme PDF p. 7",
+    "marks": 2
+  }
+]

@@ -4,7 +4,7 @@ A local Streamlit app that turns teaching materials into multiple-choice assessm
 
 ## Pilot results
 
-A fresh browser run read all 24 pages of the NCERT chapter and generated four questions that passed the built-in checks. A prior end-to-end run verified teacher approval, exports, and scoring. Five regression tests cover question structure, scoring, benchmark isolation, and 192 combinations of the Electricity question templates.
+A fresh browser run read all 24 pages of the NCERT chapter and generated four questions that passed the built-in checks. A prior end-to-end run verified teacher approval, exports, and scoring. The regression suite covers question structure, scoring, benchmark isolation, 192 Electricity template combinations, and answer keys for the exam-tuned questions.
 
 The Electricity pilot uses source-matched templates with computed answer keys. General-text generation uses Ollama. Both items from a separate evaporation lesson were rejected by the verification workflow. Difficulty alignment against Khan Academy remains pending.
 
@@ -48,6 +48,25 @@ Inference runs through Ollama on loopback. Failed drafts and reviews are retaine
 Score an approved quiz in the preview and enter a pseudonymous learner ID to download concept scores. Combine learner rows into one CSV per instructional phase. Upload the two files in **Compare pre- and post-instruction scores**. The app reports changes in mean percent correct among learners with matching concept labels and item counts, and reports how many pairs it excluded. Use comparable quizzes and interpret any changes alongside the teaching context. Matching counts alone do not establish equivalent difficulty or the cause of a score change.
 
 ## Benchmark and tuning protocol
+
+### CBSE Class X Science past-paper comparison
+
+The pilot used official CBSE Science papers and English marking schemes for subject 086, set 31/1/1. I used four 2024 question choices for calibration and four 2025 questions or subparts for evaluation. The [importable benchmark](examples/cbse-electricity-benchmark.json) records marks, reasoning labels, and original page references. The 2025 rows stayed out of generation. [CBSE question paper archive](https://www.cbse.gov.in/cbsenew/question-paper.html) · [CBSE marking scheme archive](https://www.cbse.gov.in/cbsenew/marking-scheme.html)
+
+The 2024 paper prompted changes to the Electricity generator. Mixed circuits now require equivalent resistance, source current, and a voltage drop. The power questions cover the meaning of a watt and can work backward from energy and time to resistance. Resistivity questions now assess both the relationship and its SI unit.
+
+For the comparison, I generated items from the published pre-tuning version (`0d08f2c`) and the tuned version using the same NCERT chapter, topics, target levels, and variants. I assessed the single-answer items against the marking-scheme reasoning and checked generation and structure in both answer formats. The scores below are a project-side review of four selected anchors. A match means the item and worked solution exercise the listed reasoning. The generated items use MCQ choices with explanations, while the source questions award written working.
+
+| 2025 reference | Reasoning checked | Before | After |
+| --- | --- | --- | --- |
+| Q25(a) | Infer the resistance of each piece of a uniform wire before combining the pieces in parallel | Gap | Gap |
+| Q25(b) | Interpret 1 W as 1 J per second | Gap | Match |
+| Q32 | Combine parallel and series resistance, calculate source current, and find the voltage across a parallel group | Partial | Match on reasoning. The generated circuit has one parallel group. |
+| Q33(a) | Rearrange the resistivity relationship and infer the SI unit | Partial | Match |
+
+**Result.** Full matches on the selected reasoning increased from **0/4 to 3/4**. The wire-cutting gap remains visible. The comparison is small, uses one set from each year, and still needs independent teacher ratings and more held-out papers. It measures template tuning. Model weights were unchanged. [Before-and-after generated samples](examples/cbse-comparison.md)
+
+### Benchmark import and broader evaluation
 
 The [Khan Academy reference page](https://www.khanacademy.org/science/in-in-class10th-physics/in-in-electricity/in-in-prepare-for-cbse-exam-electricity-class-10/a/electricity-board-exam-problems) did not expose readable question text during setup. The built-in reasoning rubric is provisional. Create an independently labeled reference set once questions are available, using metadata like this illustrative row:
 

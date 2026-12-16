@@ -24,15 +24,29 @@ class AssessmentTests(unittest.TestCase):
                             self.assertEqual(score([(concept.name, question)], [question.correct]), {concept.name: (1, 1)})
                             self.assertEqual(score([(concept.name, question)], [question.correct[:-1]]), {concept.name: (0, 1)})
 
-    def test_parallel_reciprocal_and_branch_current(self):
+    def test_parallel_reciprocal_and_mixed_circuit(self):
         concept = Concept(name="Parallel", objective="Calculate resistance", pages=[1], recipe="parallel")
         library = Library([Passage(1, TOPICS["parallel"].anchor)])
         question, _, _ = generate(library, concept, "Foundational", False, self.unexpected_model)
         self.assertEqual(question.options[question.correct[0]], "12/5 Ω")
         question, _, _ = generate(library, concept, "Multi-step", True, self.unexpected_model)
         self.assertEqual({question.options[i] for i in question.correct}, {
-            "The total current is 5 A.", "The current through the 6 Ω branch is 2 A.",
+            "The voltage across the parallel pair is 12 V.", "The current drawn from the source is 2 A.",
         })
+
+    def test_past_paper_reasoning_answer_keys(self):
+        cases = [
+            ("power", "Foundational", "It transfers 1 J of electrical energy each second."),
+            ("power", "Multi-step", "96 Ω"),
+            ("resistivity", "Application", "RA/L in Ω·m"),
+        ]
+        for identifier, level, expected in cases:
+            with self.subTest(topic=identifier, level=level):
+                topic = TOPICS[identifier]
+                concept = Concept(name=topic.name, objective=topic.objective, pages=[1], recipe=identifier)
+                library = Library([Passage(1, topic.anchor)])
+                question, _, _ = generate(library, concept, level, False, self.unexpected_model)
+                self.assertEqual([question.options[i] for i in question.correct], [expected])
 
     def test_reported_malformed_draft_is_rejected(self):
         q = Question(stem="Use Fig. 11.3.\nA) Yes\nB) No", options=["A", "B", "C", "D"],

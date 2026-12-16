@@ -57,15 +57,30 @@ def calculation(identifier, difficulty, variant):
         lead = "Add the two resistances. " if difficulty == "Foundational" else ""
         return f"{lead}A {a} Ω resistor and a {b} Ω resistor are connected in series.", "equivalent resistance", a+b, "Ω", f"Series resistance is {a}+{b} = {a+b} Ω."
     if identifier == "parallel":
-        r1, r2, voltage = 2*a, 2*b, 2*a*b
+        r1, r2 = 2*a, 2*b
         if difficulty == "Multi-step":
-            return f"Resistors of {r1} Ω and {r2} Ω are connected in parallel across {voltage} V.", "total current", a+b, "A", f"The branch currents are {voltage}/{r1} = {b} A and {voltage}/{r2} = {a} A. Their sum is {a+b} A."
+            r1, r2 = 3*a, 6*a
+            parallel = Fraction(r1*r2, r1+r2)
+            series = a + b
+            total = parallel + series
+            supply = 2 * total
+            drop = 2 * parallel
+            setup = (f"A {series} Ω resistor is in series with a parallel pair of {r1} Ω and {r2} Ω. "
+                     f"The supply is {render(supply)} V.")
+            explanation = (f"The parallel pair reduces to {render(parallel)} Ω. Adding {series} Ω gives "
+                           f"{render(total)} Ω, so the source current is 2 A. "
+                           f"The voltage across the pair is 2 × {render(parallel)} = {render(drop)} V.")
+            return setup, "voltage across the parallel pair", drop, "V", explanation
         lead = "Use 1/R = 1/R₁ + 1/R₂. " if difficulty == "Foundational" else ""
         result = Fraction(r1*r2, r1+r2)
         return f"{lead}Resistors of {r1} Ω and {r2} Ω are in parallel.", "equivalent resistance", result, "Ω", f"The reciprocal of the equivalent resistance is 1/{r1} + 1/{r2}, giving {render(result)} Ω."
     if identifier == "power":
         if difficulty == "Multi-step":
-            return f"A device draws {b} A from a {a*10} V supply for 3 minutes.", "energy transferred", 180*a*b*10, "J", f"P = VI = {a*b*10} W. Three minutes is 180 s, so E = Pt = {180*a*b*10} J."
+            voltage, power = 24*b, 12*b
+            setup = f"A resistive device uses {power*a/1000:g} kWh over {a} hours at a steady {voltage} V."
+            explanation = (f"P = E/t = {power} W after converting kWh to Wh. "
+                           f"Then I = P/V = 1/2 A and R = V/I = {2*voltage} Ω.")
+            return setup, "resistance of the device", 2*voltage, "Ω", explanation
         lead = "Use P = VI. " if difficulty == "Foundational" else ""
         return f"A device draws {b} A while connected to {a*10} V. {lead}".strip(), "electric power", a*b*10, "W", f"P = VI = {a*10} × {b} = {a*b*10} W."
     if identifier == "voltage":
@@ -88,8 +103,34 @@ def calculation(identifier, difficulty, variant):
 
 def build_item(identifier, difficulty, multiple, variant):
     rng = random.Random(f"{identifier}:{difficulty}:{multiple}:{variant}")
-    result = calculation(identifier, difficulty, variant)
-    if result:
+    if identifier == "power" and difficulty == "Foundational":
+        device = ("An indicator", "A lamp", "A buzzer", "A heating element")[variant % 4]
+        stem = f"{device} operates at a steady input power of 1 W."
+        explanation = "Electrical power is energy transferred per unit time. A watt is one joule per second, and P = VI."
+        choices = [("It transfers 1 J of electrical energy each second.", True),
+                   ("It transfers 1 J of electrical energy each minute.", False),
+                   ("Its current must be 1 A at every voltage.", False)]
+        if multiple:
+            stem += " Which statements are true?"
+            choices.append(("If the potential difference is 2 V, the current is 0.5 A.", True))
+            explanation += " At 2 V, I = P/V = 0.5 A."
+        else:
+            stem += " What does this rating tell you?"
+            choices.append(("Its resistance must be 1 Ω.", False))
+    elif identifier == "resistivity" and difficulty == "Application":
+        wire = ("copper", "nickel", "iron", "aluminium")[variant % 4]
+        stem = (f"A learner records resistance R in ohms, cross-sectional area A in square metres, "
+                f"and length L in metres for a {wire} wire.")
+        explanation = "ρ = RA/L, so its unit is Ω × m²/m = Ω·m."
+        if multiple:
+            stem += " Which conclusions about resistivity ρ are correct?"
+            choices = [("ρ = RA/L", True), ("Its SI unit is Ω·m.", True),
+                       ("ρ = RL/A", False), ("Its SI unit is Ω/m.", False)]
+        else:
+            stem += " Which expression and SI unit are both correct for resistivity ρ?"
+            choices = [("RA/L in Ω·m", True), ("RA/L in Ω/m", False),
+                       ("RL/A in Ω·m", False), ("RL/A in Ω/m", False)]
+    elif (result := calculation(identifier, difficulty, variant)) is not None:
         setup, quantity, answer, unit, explanation = result
         value = render(answer)
         distractors = rng.sample([answer/2 if isinstance(answer, Fraction) else Fraction(answer, 2),
@@ -100,8 +141,7 @@ def build_item(identifier, difficulty, multiple, variant):
                        (f"The {quantity} is {render(distractors[0])} {unit}.", False),
                        (f"The {quantity} is {render(distractors[1])} {unit}.", False)]
             if identifier == "parallel" and difficulty == "Multi-step":
-                a, b = 3 + variant % 4, 2 + variant % 3
-                fact = f"The current through the {2*a} Ω branch is {b} A."
+                fact = "The current drawn from the source is 2 A."
             else:
                 fact = {
                     "Ω": "Resistance is measured in ohms.",
